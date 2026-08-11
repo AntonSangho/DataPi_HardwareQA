@@ -77,6 +77,24 @@ void ssd1306_fill_rect(int x, int y, int w, int h, bool on) {
     }
 }
 
+void ssd1306_draw_full_bitmap(const uint8_t *data) {
+    for (unsigned i = 0; i < sizeof(framebuf); i++) {
+        framebuf[i] = data[i];
+    }
+}
+
+void ssd1306_draw_glyph(int x, int y, const uint8_t *rows, int width, int height, int bytes_per_row) {
+    for (int row = 0; row < height; row++) {
+        for (int col = 0; col < width; col++) {
+            uint8_t byte = rows[row * bytes_per_row + (col / 8)];
+            bool on = (byte >> (7 - (col % 8))) & 0x01;
+            if (on) {
+                ssd1306_fill_rect(x + col, y + row, 1, 1, true);
+            }
+        }
+    }
+}
+
 void ssd1306_update(void) {
     for (int page = 0; page < OLED_PAGES; page++) {
         oled_write_cmd(0xB0 + page);

@@ -6,6 +6,9 @@ add_executable(sg90_qa
     drivers/buzzer.c
     drivers/ssd1306.c
     drivers/angle_display.c
+    drivers/status_display.c
+    drivers/korean_text.c
+    drivers/hangul/han.c
 )
 
 pico_generate_pio_header(sg90_qa ${CMAKE_CURRENT_LIST_DIR}/drivers/neopixel.pio)
